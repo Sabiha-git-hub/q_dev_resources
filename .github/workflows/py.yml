@@ -9,6 +9,7 @@ on:
     branches: [cicd-pr]    # ...the cicd-pr branch
 
 # What jobs should run?
+
 jobs:
   build:                           # Job name
     runs-on: ubuntu-latest         # Use Ubuntu Linux computer
