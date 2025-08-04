@@ -25,8 +25,7 @@ jobs:
     - name: Print Python version  # Check what Python version we have
       run: python --version
 
-    - name: Print pip version  # Check what Python version we have
-      run: pip --version
+ 
 
     - name: Install dependencies   # Install required packages
       run: echo "Installing dependencies"
