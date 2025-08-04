@@ -11,7 +11,7 @@ on:
 # What jobs should run?
 
 jobs:
-  build:                           # Job name
+  Python:                           # Job name
     runs-on: ubuntu-latest         # Use Ubuntu Linux computer
     defaults:
       run:
@@ -24,6 +24,9 @@ jobs:
         python-version: '3.10'    # Use Python version 3.10
     - name: Print Python version  # Check what Python version we have
       run: python --version
+
+    - name: Print pip version  # Check what Python version we have
+      run: pip --version
 
     - name: Install dependencies   # Install required packages
       run: echo "Installing dependencies"
