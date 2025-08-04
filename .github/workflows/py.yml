@@ -1,0 +1,36 @@
+# This is the name that shows up in GitHub Actions tab
+name: Python application
+
+# When should this workflow run?
+on: 
+  push:                    # When code is pushed to...
+    branches: [cicd-pr]    # ...the cicd-pr branch
+  pull_request:            # When a pull request is made to...
+    branches: [cicd-pr]    # ...the cicd-pr branch
+
+# What jobs should run?
+jobs:
+  build:                           # Job name
+    runs-on: ubuntu-latest         # Use Ubuntu Linux computer
+    defaults:
+      run:
+        working-directory: ./python/pass_checker  # Run all commands from this folder
+    steps:                         # List of things to do:
+    - uses: actions/checkout@v4    # Download the code from GitHub
+    - name: Set up Python 3.10    # Install Python
+      uses: actions/setup-python@v3
+      with:
+        python-version: '3.10'    # Use Python version 3.10
+    - name: Print Python version  # Check what Python version we have
+      run: python --version
+
+    - name: Install dependencies   # Install required packages
+      run: echo "Installing dependencies"
+
+    - name: Run tests             # Run all test files
+      run: python -m unittest discover -p "*_test.py"
+
+   
+       
+
+    
